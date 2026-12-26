@@ -1,0 +1,489 @@
+/* Material variables shared by both palettes. */
+:root {
+  --tint: #fafcfe55;
+  --rim: #ffffffbd;
+  --glint: #ffffffe8;
+  --shine: #ffffff91;
+  --bounce: #f1ffcb8a;
+  --edge: #53616c46;
+  --foot: #272e3938;
+  --overlay: #f5f7f9ed;
+  --choice: #fafcfdbd;
+  --selected: #242a26f5;
+  --hover: #ffffff66;
+}
+:root[data-theme="dark"] {
+  --page: #161719;
+  --recess: #1e2023;
+  --surface: #26282b;
+  --raised: #303236;
+  --border: #3d3d3d;
+  --ink: var(--ice);
+  --brand: var(--ice);
+  --nav-label: #d6d9da;
+  --muted: #b8bdc3;
+  --focus: var(--lime);
+  --validation: var(--lime);
+  --grid: #484b4e;
+  --trace: #666b70;
+  --spine: var(--stone);
+  --highlight: #f1ffd80c;
+  --panel: linear-gradient(145deg, #2a2c30, var(--surface) 47%, #232529);
+  --bevel: inset 1px 1px 1px #ffffff16, inset -1px -1px 2px #05070742;
+  --shadow:
+    8px 12px 22px #04050894, -6px -6px 18px #42474f35, 0 2px 4px #02030352,
+    var(--bevel);
+  --inset:
+    inset 3px 4px 9px #08090bb5, inset -3px -3px 8px #484c523b,
+    0 1px 1px #ffffff1a;
+  --lift: 11px 18px 29px #030405c2, -8px -8px 21px #4c515940, var(--bevel);
+  --rise: 8px 15px 25px #040507b8, -6px -6px 19px #43474e4d, var(--bevel);
+
+  --tint: #3d3d3d66;
+  --rim: #dae3ea36;
+  --glint: #fbffff77;
+  --shine: #f5fbff30;
+  --bounce: #d6f46942;
+  --edge: #050708bf;
+  --foot: #020304ab;
+  --overlay: #212326f5;
+  --choice: #44484bd9;
+  --selected: #121614ee;
+  --hover: #ffffff10;
+}
+[data-theme="dark"] body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 52% at 38% 6%, #30353a59, transparent),
+    radial-gradient(ellipse 52% 62% at 92% 74%, #505f2112, transparent);
+  background-attachment: fixed;
+}
+[data-theme="dark"] .beams {
+  opacity: 0.79;
+}
+[data-theme="dark"] .beam-light {
+  stroke-opacity: 0.49;
+}
+[data-theme="dark"] .hero {
+  box-shadow: var(--shadow);
+  background: radial-gradient(
+    ellipse at 80% 54%,
+    #263d48,
+    #0e171f 48%,
+    #090d11 84%
+  );
+}
+[data-theme="dark"] .planet {
+  box-shadow:
+    -4px -4px 11px #97d9ff52,
+    -11px -10px 56px #467dae55;
+}
+[data-theme="dark"] .brand img {
+  border-radius: 50%;
+  box-shadow:
+    0 3px 9px #05060880,
+    inset 1px 1px 2px #fff2;
+}
+[data-theme="dark"] #site-menu::backdrop {
+  background: #07090b70;
+}
+
+/* The backdrop is displaced by Lens. A narrow prismatic rim sits above it,
+   with two reflected light sources beneath the undistorted content. */
+.glass.optic {
+  background: var(--tint);
+  border: 1px solid var(--rim);
+  box-shadow:
+    0 6px 13px -3px var(--foot),
+    0 2px 3px -1px var(--foot);
+}
+.optic > .lens {
+  background: linear-gradient(
+    155deg,
+    var(--shine),
+    transparent 35%,
+    #171e2210 76%,
+    var(--shine)
+  );
+  box-shadow:
+    inset 0 1px 1px var(--glint),
+    inset 0 3px 5px -2px var(--edge),
+    inset 0 -3px 5px -2px var(--glint),
+    inset 2px 0 6px -2px var(--shine),
+    inset -2px 0 5px -2px var(--edge);
+}
+.glass.optic:before {
+  inset: 1px;
+  background:
+    radial-gradient(
+      ellipse 27% 52% at var(--mx, 24%) 0%,
+      var(--glint),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 38% 85% at var(--mx, 18%) var(--my, 4%),
+      var(--shine),
+      transparent
+    ),
+    radial-gradient(ellipse 34% 17% at 72% 100%, var(--bounce), transparent);
+  opacity: 0.65;
+}
+.glass.optic:after {
+  border-width: 1.5px;
+  box-shadow: none;
+  background: conic-gradient(
+    from -65deg,
+    var(--glint),
+    transparent 16%,
+    var(--shine) 32%,
+    var(--bounce) 42%,
+    transparent 55%,
+    var(--shine) 68%,
+    transparent 83%,
+    var(--glint)
+  );
+}
+.glass.optic:hover:before {
+  opacity: 1;
+}
+.glass.indicator {
+  position: absolute;
+  border-radius: inherit;
+  background: var(--choice);
+  box-shadow: 0 3px 5px var(--foot);
+}
+nav .glass.indicator {
+  background: var(--selected);
+  border-color: #ffffff38;
+  --shine: #ffffff25;
+  --glint: #ffffff68;
+  --bounce: #dbff7438;
+}
+nav .active:hover {
+  background: transparent;
+}
+[data-theme="dark"] :is(.seg, .switch) button[aria-pressed="true"] svg,
+[data-theme="dark"] .theme-toggle > span > svg.lucide-sun {
+  color: var(--lime);
+}
+.top .tools {
+  gap: 10px;
+}
+.top {
+  position: relative;
+  z-index: 3;
+}
+.glass.flyout,
+.glass.hint,
+.glass.chart-tip {
+  background: var(--overlay);
+  box-shadow:
+    0 14px 32px -6px var(--foot),
+    0 3px 8px -3px var(--foot);
+}
+.flyout > .lens {
+  backdrop-filter: blur(13px);
+}
+.flyout .indicator {
+  border-radius: 19px;
+}
+.glass.pause {
+  background: #11191682;
+  --shine: #ffffff2e;
+  --glint: #ffffff98;
+  --rim: #ffffff4a;
+}
+.glass.hint {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 10px);
+  right: 0;
+  padding: 9px 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 550;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.14s,
+    visibility 0.14s;
+}
+.pause .hint {
+  top: auto;
+  bottom: calc(100% + 9px);
+}
+.engine .hint {
+  right: auto;
+  left: 0;
+}
+:is(.theme-toggle, .pause):focus-visible > .hint,
+.engine:has(select:focus-visible:not(:open)) > .hint {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  :is(.theme-toggle, .pause, .engine):hover:not(:has(select:open)) > .hint {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.5s;
+  }
+}
+.glass.chart-tip {
+  border-radius: 17px;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  min-width: 165px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-tip div {
+  margin-top: 6px;
+  gap: 12px;
+}
+.chart-tip div:last-child,
+.legend span {
+  color: #586a07;
+}
+[data-theme="dark"] :is(.chart-tip div:last-child, .legend span) {
+  color: var(--lime);
+}
+.recharts-cartesian-axis-tick-value {
+  fill: var(--muted);
+}
+.glass.confidence {
+  padding: 9px 16px 10px;
+  border-radius: 22px;
+  text-align: center;
+  background: color-mix(in srgb, var(--lime) 16%, var(--tint));
+}
+.confidence small {
+  justify-content: center;
+  margin-top: 2px;
+  color: var(--ink);
+}
+[data-theme="dark"] .confidence strong {
+  color: #dbf769;
+}
+/* Customizable native select keeps platform keyboard navigation and touch fallback. */
+@supports (appearance: base-select) {
+  .engine select,
+  .engine select::picker(select) {
+    appearance: base-select;
+  }
+  .engine select::picker(select) {
+    margin-top: 9px;
+    padding: 6px;
+    border: 1px solid var(--rim);
+    border-radius: 22px;
+    background:
+      linear-gradient(155deg, var(--shine), transparent 42%), var(--overlay);
+    color: var(--ink);
+    backdrop-filter: blur(12px) saturate(1.25);
+    box-shadow:
+      0 14px 32px -6px var(--foot),
+      inset 0 1px 2px var(--glint),
+      inset 0 -2px 3px var(--shine);
+  }
+  .engine option {
+    padding: 12px;
+    border-radius: 16px;
+    font-size: 0.86rem;
+    gap: 8px;
+  }
+  .engine option:checked {
+    background: var(--selected);
+    color: white;
+  }
+  .engine option::checkmark {
+    color: var(--lime);
+  }
+  .engine option:not(:checked):hover {
+    background: var(--hover);
+  }
+  .engine option:focus-visible {
+    outline-offset: -2px;
+  }
+}
+[data-theme="dark"] :is(.seg, .switch, .mini-stats, .meter) {
+  background: var(--recess);
+}
+[data-theme="dark"] .drop {
+  outline-color: #656a70;
+}
+[data-theme="dark"] .upload .drop:is(:hover, .drag, :focus-visible) {
+  background: #252b21;
+  outline-color: #b0cf43;
+}
+[data-theme="dark"] .upload .drop:focus-visible {
+  outline-style: solid;
+}
+[data-theme="dark"] .drop.drag .upload-icon {
+  box-shadow: 0 0 0 5px #c4e32630;
+}
+[data-theme="dark"] .checkbox input {
+  accent-color: var(--lime);
+}
+[data-theme="dark"] [role="alert"] {
+  color: #ffa995;
+}
+[data-theme="dark"] .led.Unavailable {
+  background: #ff825e;
+}
+[data-theme="dark"] .meter {
+  box-shadow:
+    inset 0 2px 4px #0406099e,
+    0 1px 1px #ffffff14;
+}
+[data-theme="dark"] .meter .dark {
+  background: linear-gradient(#bbc1c4, #858b91);
+}
+[data-theme="dark"] .strip div:nth-child(2) {
+  background: #dde0e2;
+}
+[data-theme="dark"] thead,
+[data-theme="dark"] tbody tr:hover {
+  background: var(--raised);
+}
+[data-theme="dark"] .matrix {
+  box-shadow:
+    0 0 0 5px var(--recess),
+    var(--shadow);
+}
+[data-theme="dark"] .action-well:not(:has(:disabled)) {
+  background: radial-gradient(
+    ellipse 74% 98% at 51% 76%,
+    #aace16da,
+    transparent 96%
+  );
+}
+[data-theme="dark"] .glass.action:enabled {
+  color: #13190a;
+  border-color: #e2fc7eb3;
+  box-shadow:
+    0 10px 17px -6px #000b,
+    0 0 0 2px #0f1309a8,
+    0 4px 16px -6px #c4e32644;
+}
+[data-theme="dark"] .action .lens {
+  background: linear-gradient(
+    176deg,
+    #efffb06b,
+    #d6f45163 36%,
+    #bfd9485e 72%,
+    #e1fa858a
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffeead,
+    inset 1px 4px 5px #29360799,
+    inset -1px -3px 5px #394313af,
+    inset 0 -6px 9px #f2ffacb8,
+    inset 5px 0 7px -3px #fdffe4,
+    inset -5px 0 7px -3px #fdffe4;
+}
+[data-theme="dark"] .action.glass:before {
+  opacity: 0.64;
+}
+[data-theme="dark"] .action.glass:after {
+  opacity: 0.71;
+}
+[data-theme="dark"] .action .meniscus {
+  box-shadow:
+    inset 0 1px 1px #ffffeec7,
+    inset 0 -2px 2px #f2ffa6cf,
+    0 1px 2px #44501193;
+}
+[data-theme="dark"] .action-well .action:disabled {
+  color: var(--muted);
+  background: var(--recess);
+  border-color: var(--border);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .top nav a:not(.active):hover,
+  [data-theme="dark"] :is(.seg, .switch) button:enabled:hover {
+    background: var(--hover);
+    box-shadow: inset 0 1px 2px #ffffff1a;
+  }
+  [data-theme="dark"] .shell .optic.round:hover,
+  [data-theme="dark"] .shell .optic.engine:hover,
+  [data-theme="dark"] .upload .drop:hover .optic.upload-icon,
+  [data-theme="dark"] :is(.seg, .switch) button:hover .glass.indicator {
+    box-shadow:
+      0 7px 12px -3px #040507aa,
+      inset 0 1px 2px #ffffff36;
+  }
+}
+.shell .round.optic:active,
+[data-theme="dark"] .action-well .action:enabled:active {
+  box-shadow: var(--inset);
+}
+
+/* Preserve the five desktop links and reserve space for the third tool. */
+@media (min-width: 1025px) and (max-width: 1110px) {
+  .shell .top {
+    gap: 10px;
+  }
+  .top nav.desktop-nav a {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+}
+@media (min-width: 1151px) and (max-width: 1210px) {
+  .top nav.desktop-nav a {
+    padding-inline: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .top .tools {
+    gap: 6px;
+  }
+  .top .engine {
+    padding-inline: 9px;
+    gap: 4px;
+  }
+  .engine .hint {
+    left: auto;
+    right: -42px;
+  }
+}
+@media (max-width: 410px) {
+  .top .brand {
+    font-size: 1.15rem;
+    gap: 4px;
+  }
+  .top .brand img {
+    width: 31px;
+  }
+  .top .engine {
+    padding-inline: 7px;
+  }
+  .shell .top {
+    --toggle: 40px;
+  }
+}
+@media (max-width: 361px) {
+  .top .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .top .brand img {
+    width: 36px;
+  }
+  .top .engine .led {
+    display: block;
+  }
+  .engine .hint {
+    right: -78px;
+  }
+}
+@media (max-width: 480px) {
+  .glass.confidence {
+    padding: 8px 11px;
+  }
+  .prediction {
+    gap: 8px;
+  }
+  .prediction h2 {
+    font-size: 1.25rem;
+  }
+}

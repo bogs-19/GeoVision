@@ -1,0 +1,9 @@
+backend/
+scripts/
+tests/
+notebooks/
+design-references/
+docs/
+artifacts/*.keras
+artifacts/*.csv
+frontend/test-results/

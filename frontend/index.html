@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#EBECEE" />
+    <script>
+      // Resolve the palette before the first paint, even with storage disabled.
+      let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      try {
+        const saved = localStorage.getItem("geovision-theme");
+        if (saved === "light" || saved === "dark") dark = saved === "dark";
+      } catch {}
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+      if (dark)
+        document.querySelector('meta[name="theme-color"]').content = "#161719";
+    </script>
+    <style>
+      html {
+        color-scheme: light;
+        background: #ebecee;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        background: #161719;
+      }
+    </style>
+    <title>GeoVision · Satellite image classification</title>
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
