@@ -1,0 +1,75 @@
+{
+    "project_name": "GeoVision",
+    "dataset": "EuroSAT RGB",
+    "dataset_url": "https://zenodo.org/records/7711810",
+    "input_shape": [
+        96,
+        96,
+        3
+    ],
+    "input_dtype": "float32",
+    "input_pixel_range": [
+        0,
+        255
+    ],
+    "resize_method": "bilinear",
+    "num_classes": 10,
+    "class_names": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+    ],
+    "random_seed": 42,
+    "batch_size": 32,
+    "dataset_split": {
+        "train": {
+            "ratio": 0.7,
+            "count": 18900
+        },
+        "validation": {
+            "ratio": 0.15,
+            "count": 4050
+        },
+        "test": {
+            "ratio": 0.15,
+            "count": 4050
+        }
+    },
+    "models": {
+        "custom_cnn": {
+            "model_name": "Custom CNN",
+            "filename": "custom_cnn_best.keras",
+            "preprocessing": "x / 255",
+            "evaluation": {
+                "accuracy": 0.6291358024691358,
+                "precision": 0.668063965749699,
+                "recall": 0.6177333333333334,
+                "f1_score": 0.6119353104614409,
+                "test_loss": 1.0886083841323853,
+                "training_time_minutes": 121.41997468074163
+            }
+        },
+        "mobilenetv2": {
+            "model_name": "MobileNetV2",
+            "filename": "mobilenetv2_best.keras",
+            "preprocessing": "(x / 127.5) - 1",
+            "pretrained_weights": "ImageNet",
+            "alpha": 0.5,
+            "evaluation": {
+                "accuracy": 0.9350617283950617,
+                "precision": 0.9323227192863908,
+                "recall": 0.9331777777777777,
+                "f1_score": 0.9322806222900393,
+                "test_loss": 0.1980937272310257,
+                "training_time_minutes": 16.131918907165527
+            }
+        }
+    }
+}

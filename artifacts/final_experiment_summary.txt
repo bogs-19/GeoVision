@@ -1,0 +1,40 @@
+GEOVISION — FINAL EXPERIMENT SUMMARY
+==================================================
+Dataset: EuroSAT RGB
+Total Images: 27000
+Number of Classes: 10
+Input Size: (96, 96)
+Random Seed: 42
+Training: 18900
+Validation: 4050
+Testing: 4050
+
+Custom CNN
+--------------------------------------------------
+Accuracy       : 62.91%
+Macro Precision: 66.81%
+Macro Recall   : 61.77%
+Macro F1-Score : 61.19%
+Test Loss      : 1.0886
+Training Time  : 121.42 minutes
+Model Size     : 3.78 MB
+
+MobileNetV2
+--------------------------------------------------
+Accuracy       : 93.51%
+Macro Precision: 93.23%
+Macro Recall   : 93.32%
+Macro F1-Score : 93.23%
+Test Loss      : 0.1981
+Training Time  : 16.13 minutes
+Model Size     : 8.65 MB
+
+FINAL COMPARISON
+Highest Accuracy: MobileNetV2
+Highest F1-Score: MobileNetV2
+Fastest Training: MobileNetV2
+
+Both models successfully passed reload testing.
+Artifacts Directory: /content/drive/MyDrive/GeoVision/artifacts
+
+EXPERIMENT COMPLETED SUCCESSFULLY
