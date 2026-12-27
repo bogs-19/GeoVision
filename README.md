@@ -148,7 +148,11 @@ The River predictions are single-image checks. The held-out metrics are in [Expe
 
 ## Deployment configuration
 
+Vercel project `geovision` is connected to [bogs-19/GeoVision](https://github.com/bogs-19/GeoVision) on GitHub. Pushes to `main` trigger production builds. After a change, check the latest commit in Vercel’s Deployments view, wait for **Ready**, then run the [production checks](#production-build-checks) against the stable site URL.
+
 The production build runs inference in the browser. Vite packages the app and model files as static assets. TensorFlow.js fetches the selected graph and weights from the same origin, caches the graph in memory and computes the ten class scores on the device. The image stays in the browser. Leave `VITE_API_URL` unset to keep Flask Mode disabled. No local API or Python server is required.
+
+### Reproduce the deployment
 
 1. In Vercel, import [bogs-19/GeoVision](https://github.com/bogs-19/GeoVision) through GitHub as `geovision`. Use the repository root so Vite can import the sample tiles and experiment figures from outside `frontend/`.
 2. Use Node.js 24 and the explicit settings in [vercel.json](vercel.json). The install command is `npm ci --prefix frontend`, the build command is `npm run build --prefix frontend` and the output directory is `frontend/dist`. Vite performs the build.
