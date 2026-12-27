@@ -194,7 +194,14 @@ test("responsive menu supports keyboard, backdrop and route changes", async ({
 test("pointer lighting, glass refraction, pause during inference and motion preferences", async ({
   page,
 }) => {
+  const failedChecks: string[] = [];
+  page.on("requestfailed", (request) => {
+    if (request.method() === "HEAD" && request.url().endsWith("/weights.bin"))
+      failedChecks.push(request.url());
+  });
   await page.goto("/classify");
+  await expect(page.locator("footer")).toContainText("TensorFlow.js · Ready");
+  expect(failedChecks).toEqual([]);
   const button = page.locator(".action");
   await expect(button.locator("feDisplacementMap")).toHaveCount(1);
   await button.hover({ position: { x: 30, y: 21 } });

@@ -1,6 +1,6 @@
 # GeoVision
 
-[GitHub repository](https://github.com/bogs-19/GeoVision) · [Deployment configuration](#deployment-configuration)
+[Open GeoVision](https://geovision-pearl.vercel.app/) · [Classify an image](https://geovision-pearl.vercel.app/classify) · [GitHub repository](https://github.com/bogs-19/GeoVision) · [Deployment configuration](#deployment-configuration)
 
 **Satellite Image Classification Using Deep Learning for Land Use and Land Cover Recognition**
 
@@ -136,9 +136,15 @@ PowerShell users can run `$env:TEST_URL = "http://localhost:4173"` before `npm t
 
 ### Production build checks
 
+The [public Vercel site](https://geovision-pearl.vercel.app/) passed all seven applicable Chromium tests. They cover navigation, desktop and mobile layouts, the hamburger menu, both themes, glass effects, pointer interactions, reduced motion, the globe and browser inference. The Flask parity test runs separately in development.
+
+Direct visits and refreshes worked on all five public routes. The displayed metrics matched the saved experiment data. Both model manifests and both binary files matched the repository byte for byte. Uploading [River.png](samples/River.png) with **Compare both models** selected returned River at 58.66% for Custom CNN and 82.48% for MobileNetV2, with requests to Flask and other origins blocked.
+
+To repeat the browser checks from `frontend/` with Playwright and Chromium installed, run `TEST_URL=https://geovision-pearl.vercel.app npm test`.
+
 A clean checkout of [the approved application](https://github.com/bogs-19/GeoVision/commit/8dc38af53f8fce64cbf7d372868c579f3d5aea61) built with Node.js 24 and the npm lockfile. Seven Chromium tests passed against the local production build. The development-only Flask parity test passed separately for both models on Forest, Residential and River. All six class predictions matched, with a maximum absolute probability difference below 0.000006.
 
-In an isolated browser check, Chromium loaded the static build with external and API requests blocked. The uploaded [River sample](samples/River.png) produced River at 58.66% confidence with Custom CNN and 82.48% with MobileNetV2. These are single-image checks. The held-out metrics are in [Experiment and data](#experiment-and-data).
+The River predictions are single-image checks. The held-out metrics are in [Experiment and data](#experiment-and-data).
 
 ## Deployment configuration
 

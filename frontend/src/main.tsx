@@ -402,6 +402,9 @@ function App() {
             path.replace("model.json", "weights.bin"),
             { method: "HEAD", signal: AbortSignal.timeout(8000) },
           );
+          // Chromium can report an unread HEAD stream as aborted. This drains
+          // the empty response without downloading the actual weights.
+          await weights.arrayBuffer();
           if (
             !weights.ok ||
             weights.headers.get("Content-Type")?.includes("text/html")
