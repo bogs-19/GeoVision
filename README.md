@@ -1,5 +1,7 @@
 # GeoVision
 
+[GitHub repository](https://github.com/bogs-19/GeoVision) · [Deployment configuration](#deployment-configuration)
+
 **Satellite Image Classification Using Deep Learning for Land Use and Land Cover Recognition**
 
 GeoVision is an interactive university machine learning practicum built around two trained EuroSAT RGB classifiers. Run both models side by side, inspect all ten probabilities, and compare held-out performance with the training history. The default Browser Mode processes images locally. The optional Flask service runs the original Keras checkpoints.
@@ -132,12 +134,23 @@ TEST_URL=http://localhost:4173 npm test
 
 PowerShell users can run `$env:TEST_URL = "http://localhost:4173"` before `npm test` and `Remove-Item Env:TEST_URL` afterward. The production suite skips the direct source-module parity check. Run the development suite with Flask to cover both engines.
 
+### Production build checks
+
+A clean checkout of [the approved application](https://github.com/bogs-19/GeoVision/commit/8dc38af53f8fce64cbf7d372868c579f3d5aea61) built with Node.js 24 and the npm lockfile. Seven Chromium tests passed against the local production build. The development-only Flask parity test passed separately for both models on Forest, Residential and River. All six class predictions matched, with a maximum absolute probability difference below 0.000006.
+
+In an isolated browser check, Chromium loaded the static build with external and API requests blocked. The uploaded [River sample](samples/River.png) produced River at 58.66% confidence with Custom CNN and 82.48% with MobileNetV2. These are single-image checks. The held-out metrics are in [Experiment and data](#experiment-and-data).
+
 ## Deployment configuration
 
-1. Import this repository with its root directory set to the repository root. The build reads images from sibling directories outside `frontend/`.
-2. Use Node.js 24 and the checked-in [Vercel configuration](vercel.json). It installs the lockfile, builds the TypeScript app, serves `frontend/dist` and rewrites the four page routes for client navigation.
-3. Leave `VITE_API_URL` unset for browser-only deployment. Open a direct link to `/classify` on a preview deployment and classify a sample with both models. Confirm that model JSON and binary responses load from the deployment.
-4. To offer remote Flask inference, deploy the API separately behind HTTPS with a production WSGI server. Set `VITE_API_URL` to its public origin without a trailing slash before building and set `GEOVISION_ORIGINS` on the server to the comma-separated allowed frontend origins. Only public configuration belongs in Vite variables.
+The production build runs inference in the browser. Vite packages the app and model files as static assets. TensorFlow.js fetches the selected graph and weights from the same origin, caches the graph in memory and computes the ten class scores on the device. The image stays in the browser. Leave `VITE_API_URL` unset to keep Flask Mode disabled. No local API or Python server is required.
+
+1. In Vercel, import [bogs-19/GeoVision](https://github.com/bogs-19/GeoVision) through GitHub as `geovision`. Use the repository root so Vite can import the sample tiles and experiment figures from outside `frontend/`.
+2. Use Node.js 24 and the explicit settings in [vercel.json](vercel.json). The install command is `npm ci --prefix frontend`, the build command is `npm run build --prefix frontend` and the output directory is `frontend/dist`. Vite performs the build.
+3. Set the production branch to `main`. With the repository connected, pushes to that branch trigger production builds.
+4. Open and refresh `/`, `/classify`, `/models`, `/dataset` and `/about`. The routing rules send page requests to `index.html` while preserving direct access to `/models/<model-key>/model.json` and `weights.bin`.
+5. Run the browser suite with `TEST_URL` set to the public HTTPS origin. Upload the River sample and choose **Compare both models**. Verify the four model files load successfully without requests to `/api` or a loopback address.
+
+For an optional remote Flask service, host the API separately over HTTPS with a production WSGI server. Set `VITE_API_URL` to its public origin without a trailing slash before building and set `GEOVISION_ORIGINS` on the server to the comma-separated allowed frontend origins. Only public configuration belongs in Vite variables.
 
 ## Interface and credits
 
